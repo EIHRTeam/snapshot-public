@@ -20,5 +20,13 @@
   "endOfLine": "lf",
   "insertFinalNewline": true,
   "sortPackageJson": false,
-  "ignorePatterns": ["dist/**", "coverage/**", "pnpm-lock.yaml"]
+  "ignorePatterns": [
+    "dist/**",
+    "coverage/**",
+    "pnpm-lock.yaml",
+    ".next/**",
+    "out/**",
+    "storybook-static/**",
+    "next-env.d.ts"
+  ]
 }

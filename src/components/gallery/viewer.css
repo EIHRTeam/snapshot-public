@@ -1,0 +1,318 @@
+html:has(.snap-viewer[open]) {
+  overflow: hidden;
+}
+.snap-viewer[open] {
+  --viewer-edge: clamp(14px, 2.2vw, 42px);
+  --viewer-thumb: clamp(52px, 7vh, 72px);
+  --viewer-top: max(16px, env(safe-area-inset-top));
+  --viewer-bottom: max(20px, env(safe-area-inset-bottom));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #000;
+  color: #fff;
+  color-scheme: dark;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.snap-viewer::backdrop {
+  background: transparent;
+}
+.snap-viewer button:focus-visible {
+  outline: 2px solid #000;
+  box-shadow: 0 0 0 2px #ffffffa6;
+  outline-offset: 2px;
+}
+.snap-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.snap-stage[data-zoomed="true"] {
+  cursor: grab;
+}
+.snap-stage[data-zoomed="true"]:active {
+  cursor: grabbing;
+}
+.snap-stage img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  top: calc(var(--viewer-top) + 54px);
+  bottom: calc(var(--viewer-bottom) + var(--viewer-thumb) + 16px);
+  height: calc(
+    100% - var(--viewer-top) - var(--viewer-bottom) - var(--viewer-thumb) - 70px
+  );
+  object-fit: contain;
+  pointer-events: none;
+}
+.snap-photo[data-ready="false"] {
+  opacity: 0;
+}
+.snap-photo[data-ready="true"] {
+  animation: snap-reveal 240ms ease-out both;
+}
+.snap-previous[data-leaving="true"] {
+  animation: snap-retire 240ms ease-out both;
+}
+@keyframes snap-reveal {
+  from {
+    opacity: 0;
+    scale: 0.985;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes snap-retire {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.snap-view-actions,
+.snap-zoom,
+.snap-film,
+.snap-arrow {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  text-shadow: 0 1px 5px #000c;
+}
+.snap-view-actions,
+.snap-zoom,
+.snap-arrow {
+  filter: drop-shadow(0 1px 3px #000a);
+}
+.snap-view-actions {
+  top: var(--viewer-top);
+  right: var(--viewer-edge);
+  flex-direction: row-reverse;
+  gap: 8px;
+}
+.snap-view-actions button,
+.snap-arrow,
+.snap-zoom button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  opacity: 0.84;
+  transition:
+    opacity 0.16s ease,
+    background-color 0.16s ease;
+}
+.snap-view-actions button:hover,
+.snap-zoom button:hover,
+.snap-arrow:hover {
+  opacity: 1;
+  background: #ffffff18;
+}
+.snap-view-actions button,
+.snap-arrow {
+  border-radius: 50%;
+}
+.snap-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+}
+.snap-arrow.prev {
+  left: var(--viewer-edge);
+}
+.snap-arrow.next {
+  right: var(--viewer-edge);
+}
+.snap-film {
+  bottom: var(--viewer-bottom);
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 10px;
+  padding: 5px;
+  max-width: calc(100% - 2 * (var(--viewer-edge) + 158px));
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  scroll-snap-type: x proximity;
+}
+.snap-thumb {
+  display: block;
+  flex: none;
+  width: var(--viewer-thumb);
+  height: var(--viewer-thumb);
+  background: #171717;
+  opacity: 0.56;
+  transition: opacity 0.16s ease;
+  scroll-snap-align: center;
+}
+.snap-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.snap-thumb:hover,
+.snap-thumb:focus-visible,
+.snap-thumb[aria-current="true"] {
+  opacity: 1;
+}
+.snap-thumb[aria-current="true"] {
+  outline: 1px solid #fff;
+  outline-offset: 3px;
+}
+.snap-zoom {
+  bottom: calc(var(--viewer-bottom) + 5px + (var(--viewer-thumb) - 44px) / 2);
+  right: var(--viewer-edge);
+  font-variant-numeric: tabular-nums;
+}
+.snap-zoom button {
+  border-radius: 50%;
+}
+.snap-zoom button:nth-child(2) {
+  width: 64px;
+  font-size: 14px;
+  border-radius: 6px;
+}
+.snap-stage .snap-empty {
+  cursor: default;
+  color: #eee;
+  min-height: 0;
+}
+.snap-download-error {
+  position: absolute;
+  bottom: calc(var(--viewer-bottom) + var(--viewer-thumb) + 26px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: 94%;
+  padding: 12px 18px;
+  background: #191919e6;
+  color: white;
+}
+.snap-viewer .snap-empty button,
+.snap-download-error button {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.snap-loading {
+  pointer-events: none;
+  color: #fff;
+  filter: drop-shadow(0 1px 4px #000);
+  animation:
+    snap-spin 1s linear infinite,
+    snap-loading 0.2s 0.35s both;
+}
+.snap-spin {
+  animation: snap-spin 1s linear infinite;
+}
+@keyframes snap-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes snap-loading {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 720px) {
+  .snap-viewer[open] {
+    --viewer-edge: 12px;
+    --viewer-thumb: 52px;
+  }
+  .snap-view-actions {
+    gap: 2px;
+  }
+  .snap-arrow {
+    width: 40px;
+    height: 44px;
+  }
+  .snap-arrow svg {
+    width: 26px;
+  }
+  .snap-arrow.prev {
+    left: 4px;
+  }
+  .snap-arrow.next {
+    right: 4px;
+  }
+  .snap-film {
+    max-width: calc(100% - 24px);
+  }
+  .snap-zoom {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: calc(var(--viewer-bottom) + var(--viewer-thumb) + 13px);
+  }
+  .snap-stage img {
+    top: calc(var(--viewer-top) + 54px);
+    bottom: calc(var(--viewer-bottom) + var(--viewer-thumb) + 66px);
+    height: calc(
+      100% - var(--viewer-top) - var(--viewer-bottom) - var(--viewer-thumb) -
+        120px
+    );
+  }
+  .snap-download-error {
+    bottom: calc(var(--viewer-bottom) + var(--viewer-thumb) + 70px);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .snap-viewer[open] {
+    --viewer-top: 6px;
+    --viewer-bottom: 8px;
+    --viewer-thumb: 40px;
+    --viewer-edge: 12px;
+  }
+  .snap-film {
+    max-width: calc(100% - 2 * (var(--viewer-edge) + 148px));
+  }
+  .snap-view-actions {
+    gap: 0;
+  }
+  .snap-zoom {
+    bottom: var(--viewer-bottom);
+    right: var(--viewer-edge);
+    transform: none;
+  }
+  .snap-stage img {
+    inset: 0;
+    height: calc(100% - 108px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snap-photo[data-ready="true"],
+  .snap-previous[data-leaving="true"],
+  .snap-loading,
+  .snap-spin {
+    animation: none;
+  }
+  .snap-previous[data-leaving="true"] {
+    display: none;
+  }
+  .snap-viewer button {
+    transition: none;
+  }
+}

@@ -78,6 +78,10 @@ web_modules/
 # Next.js build output
 .next
 out
+next-env.d.ts
+
+# Storybook build output
+storybook-static
 
 # Nuxt.js build / generate output
 .nuxt
@@ -185,3 +189,5 @@ desktop.ini
 Thumbs.db
 $RECYCLE.BIN
 .directory
+
+*storybook.log

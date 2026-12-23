@@ -1,19 +1,6 @@
-# frontend-template-react
+# Snapshot
 
-React frontend application repository template for EIHRTeam internal projects.
-
-> [!IMPORTANT]
-> Disable [codeql.yml](.github/workflows/codeql.yml) in private repositories.
-
-## TLDR
-
-- **[React](https://react.dev/) 19** with **[React Compiler](https://react.dev/learn/react-compiler)**
-- **[React Router](https://reactrouter.com/)** 8
-- **[TypeScript](https://www.typescriptlang.org/)** 7
-- **[Vite](https://vite.dev/)** 8
-- **[Oxlint](https://oxc.rs/)** & **[Oxfmt](https://oxc.rs/)**
-- **[pnpm](https://pnpm.io/)** 12.23.0
-- **[Vitest](https://vitest.dev/)** 5
+General assets preview and distribution site for the SKLAND _Arknights: Endfield_ Wiki Editional Team. Built with TypeScript, React, and Next.js.
 
 ## Requirements
 
@@ -22,40 +9,41 @@ React frontend application repository template for EIHRTeam internal projects.
 
 ## Scripts
 
-| Command          | Description                                       |
-| ---------------- | ------------------------------------------------- |
-| `pnpm dev`       | Start the Vite dev server                         |
-| `pnpm build`     | Type-check with `tsc -b` and build for production |
-| `pnpm preview`   | Preview the production build locally              |
-| `pnpm lint`      | Run Oxlint                                        |
-| `pnpm fmt`       | Run Oxfmt                                         |
-| `pnpm test`      | Run Vitest                                        |
-| `pnpm typecheck` | Run TypeScript type-checking only                 |
+| Command                | Description                                                        |
+| ---------------------- | ------------------------------------------------------------------ |
+| `pnpm dev`             | Start the Next.js dev server (Turbopack)                           |
+| `pnpm build`           | Build the static site into `out/`                                  |
+| `pnpm preview`         | Serve the static export from `out/`                                |
+| `pnpm storybook`       | Start Storybook on port 6006                                       |
+| `pnpm build-storybook` | Build Storybook into `storybook-static/`                           |
+| `pnpm lint`            | Run Oxlint                                                         |
+| `pnpm fmt`             | Run Oxfmt                                                          |
+| `pnpm test`            | Run Vitest                                                         |
+| `pnpm typecheck`       | Generate Next.js route types and run TypeScript type-checking only |
 
 ## Project Structure
 
 ```text
 .
+├── .storybook/          # Storybook configuration
 ├── public/              # Static files served from the site root
-│   ├── favicon.svg
-│   └── icons.svg
 ├── src/
-│   ├── assets/          # Images and other assets imported by components
-│   ├── App.tsx          # Root component
-│   ├── App.css
-│   ├── index.css        # Global styles
-│   └── main.tsx         # Application entry point
-├── index.html
-├── vite.config.ts       # Vite configuration, React Compiler setup
+│   ├── app/             # App Router: layout, pages and global styles
+│   ├── components/ui/   # shadcn/ui components (Base UI)
+│   └── lib/utils.ts     # Shared utilities (cn helper)
+├── components.json      # shadcn/ui configuration
+├── next.config.ts       # Next.js config: static export and React Compiler
+├── postcss.config.mjs   # Tailwind CSS PostCSS setup
+├── vitest.config.ts     # Vitest configuration
 ├── .oxlintrc.json       # Oxlint rules
-├── tsconfig.json        # Project references
-├── tsconfig.app.json    # TypeScript config for application code
-└── tsconfig.node.json   # TypeScript config for tooling files
+└── tsconfig.json        # TypeScript config
 ```
 
 ## Legal
 
 Copyright © 2026 Endfield Industries Human Resource Team.  
 Licensed under [Apache License, Version 2.0](LICENSE).
+
+All contents on this website, without further notice, are licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 3.0 China Mainland](https://creativecommons.org/licenses/by-nc-sa/3.0/cn/legalcode.zh-hans).
 
 The Endfield Industries Human Resource Team (EIHRTeam) is a organisation formed by players; it has no financial ties or affiliation with Shanghai Hypergryph Network Technology Co., Ltd. or its associated entities (Hypergryph); it is not endorsed by Hypergryph, and its actions do not represent the views of Hypergryph.
