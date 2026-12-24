@@ -1,10 +1,34 @@
 export type Locale = "en" | "zh";
+export type GallerySection = "characters" | "weapons" | "threats";
+export type DocumentSection = "about" | "copyright";
+
 export const copy = {
   en: {
-    title: "Characters",
-    search: "Search characters",
+    galleries: {
+      characters: {
+        title: "Characters",
+        search: "Search characters",
+        empty: "No characters found",
+      },
+      weapons: {
+        title: "Weapons",
+        search: "Search weapons",
+        empty: "No weapons found",
+      },
+      threats: {
+        title: "Threats",
+        search: "Search threats",
+        empty: "No threats found",
+      },
+    },
+    about: "About",
+    copyright: "Copyright",
+    copyrightTitle: "Copyright Notice",
+    navigation: "Main navigation",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    language: "Language",
     clear: "Clear search",
-    empty: "No characters found",
     reset: "Clear filters",
     all: "Select all",
     unselect: "Deselect all",
@@ -19,7 +43,6 @@ export const copy = {
     minus: "Zoom out",
     fitToView: "Fit to viewport",
     close: "Close",
-    language: "Switch to Simplified Chinese",
     type: "All types",
     version: "All versions",
     images: "images",
@@ -32,6 +55,8 @@ export const copy = {
     artwork: "Artwork",
     avatar: "Avatar",
     error: "Image unavailable",
+    thumbnailUnsupported: "Your browser is too old to display thumbnails",
+    thumbnailUnsupportedHelp: "Update or switch browsers and try again",
     retry: "Retry",
     progress: "Downloading",
     failed: "Some files could not be downloaded.",
@@ -39,20 +64,34 @@ export const copy = {
     review: "Review selection",
     back: "Back to gallery",
     versionName: "Version",
-    copyright: "Copyright © 2027 EIHRTeam. Some Rights Reserved.",
-    contentLicense: "Contents are licensed under",
-    contentLicenseName:
-      "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 China Mainland",
-    sourceLicense: "Source code of the Snapshot website licensed under the",
-    sourceLicenseName: "Apache License, Version 2.0",
     more: "Open image",
-    characters: "characters",
   },
   zh: {
-    title: "角色",
-    search: "搜索角色",
+    galleries: {
+      characters: {
+        title: "角色",
+        search: "搜索角色",
+        empty: "没有找到匹配的角色",
+      },
+      weapons: {
+        title: "武器",
+        search: "搜索武器",
+        empty: "没有找到匹配的武器",
+      },
+      threats: {
+        title: "威胁",
+        search: "搜索威胁",
+        empty: "没有找到匹配的威胁",
+      },
+    },
+    about: "关于",
+    copyright: "版权",
+    copyrightTitle: "版权声明",
+    navigation: "主导航",
+    openMenu: "打开菜单",
+    closeMenu: "关闭菜单",
+    language: "语言",
     clear: "清除搜索",
-    empty: "无匹配",
     reset: "清除筛选",
     all: "全选",
     unselect: "取消",
@@ -67,7 +106,6 @@ export const copy = {
     minus: "缩小",
     fitToView: "适应视口",
     close: "关闭",
-    language: "切换到英语",
     type: "全部类型",
     version: "全部版本",
     images: "张图片",
@@ -80,6 +118,8 @@ export const copy = {
     artwork: "立绘",
     avatar: "头像",
     error: "图片加载失败",
+    thumbnailUnsupported: "您的浏览器版本过低，尚不支持显示缩略图",
+    thumbnailUnsupportedHelp: "请更新或更换浏览器后重试",
     retry: "重试",
     progress: "正在下载",
     failed: "部分文件下载失败。",
@@ -87,13 +127,7 @@ export const copy = {
     review: "查看已选",
     back: "返回图库",
     versionName: "版本",
-    copyright: "© 2027 EIHRTeam。保留部分权利。",
-    contentLicense: "本站内容采用",
-    contentLicenseName: "署名-非商业性使用-相同方式共享 3.0 中国大陆许可协议",
-    sourceLicense: "Snapshot 网站源代码采用",
-    sourceLicenseName: "Apache 许可证 2.0 版",
     more: "查看大图",
-    characters: "名角色",
   },
 };
 export type Kind =
@@ -105,11 +139,16 @@ export type Kind =
   | "portrait"
   | "artwork"
   | "avatar";
+export type Thumbnail = {
+  url: string;
+  animated: boolean;
+};
 export type Asset = {
   id: string;
   kind: Kind;
   url: string;
   filename: string;
+  thumbnail?: Thumbnail;
 };
 export type Character = {
   id: string;

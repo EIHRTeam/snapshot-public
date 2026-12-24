@@ -1,7 +1,18 @@
 import { Check, ImageOff } from "lucide-react";
-import { useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { type Asset, type Locale, copy } from "./catalog";
+import { supportsGalleryThumbnail } from "./thumbnail-support";
 import "./gallery.css";
+
+const subscribeToBrowserSupport = () => () => {};
+const getServerThumbnailSupport = () => null;
+
+export type CharacterTileThumbnailState =
+  | "auto"
+  | "checking"
+  | "ready"
+  | "unsupported"
+  | "error";
 
 export function CharacterTile({
   image,
@@ -12,6 +23,7 @@ export function CharacterTile({
   onToggle,
   selecting = false,
   priority = false,
+  thumbnailState = "auto",
 }: {
   image: Asset;
   name: string;
@@ -21,11 +33,31 @@ export function CharacterTile({
   onToggle: () => void;
   selecting?: boolean;
   priority?: boolean;
+  thumbnailState?: CharacterTileThumbnailState;
 }) {
   const [broken, setBroken] = useState("");
+  const errorId = useId();
   const t = copy[lang];
   const description = name + " · " + t[image.kind];
   const selectionMode = selecting || checked;
+  const thumbnailUrl = image.thumbnail?.url ?? image.url;
+  const animated = image.thumbnail?.animated ?? false;
+  const thumbnailSupported = useSyncExternalStore(
+    subscribeToBrowserSupport,
+    () => supportsGalleryThumbnail(navigator.userAgent, animated),
+    getServerThumbnailSupport,
+  );
+  const detectedThumbnailState =
+    thumbnailSupported === null
+      ? "checking"
+      : !thumbnailSupported
+        ? "unsupported"
+        : broken === thumbnailUrl
+          ? "error"
+          : "ready";
+  const resolvedThumbnailState =
+    thumbnailState === "auto" ? detectedThumbnailState : thumbnailState;
+
   return (
     <div className="snap-tile">
       <button
@@ -33,15 +65,28 @@ export function CharacterTile({
         onClick={selectionMode ? onToggle : onOpen}
         aria-pressed={selectionMode ? checked : undefined}
         aria-label={(selectionMode ? t.select : t.more) + " · " + description}
+        aria-describedby={
+          resolvedThumbnailState === "unsupported" ? errorId : undefined
+        }
         title={description}
       >
-        {broken === image.url ? (
+        {resolvedThumbnailState === "checking" ? (
+          <span className="snap-thumbnail-pending" aria-hidden="true" />
+        ) : resolvedThumbnailState === "unsupported" ? (
+          <span className="snap-thumbnail-error" id={errorId}>
+            <ImageOff size={25} aria-hidden="true" />
+            <span className="snap-thumbnail-error-title">
+              {t.thumbnailUnsupported}
+            </span>
+            <span>{t.thumbnailUnsupportedHelp}</span>
+          </span>
+        ) : resolvedThumbnailState === "error" ? (
           <ImageOff size={25} aria-label={t.error} />
         ) : (
           <img
-            src={image.url}
+            src={thumbnailUrl}
             alt=""
-            onError={() => setBroken(image.url)}
+            onError={() => setBroken(thumbnailUrl)}
             loading={priority ? "eager" : "lazy"}
             decoding="async"
           />

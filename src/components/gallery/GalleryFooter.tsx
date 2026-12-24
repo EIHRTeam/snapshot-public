@@ -1,4 +1,3 @@
-import { type Locale, copy } from "./catalog";
 import "./gallery.css";
 
 const contentLicenseLink = {
@@ -7,32 +6,34 @@ const contentLicenseLink = {
   rel: "license noreferrer",
 };
 
-export function GalleryFooter({ lang }: { lang: Locale }) {
-  const t = copy[lang];
+export function GalleryFooter() {
   return (
-    <footer
-      className="snap-shell snap-credit"
-      lang={lang === "zh" ? "zh-CN" : "en"}
-    >
-      <div lang="en">
+    <footer className="snap-shell snap-credit" lang="en">
+      <div>
         <h2>Snapshot</h2>
         <p>A Endfield Industries Human Resource Team Project</p>
       </div>
-      <p className="snap-copyright">{t.copyright}</p>
-      <p>
-        {t.contentLicense} <a {...contentLicenseLink}>{t.contentLicenseName}</a>
-        {lang === "zh" ? "。" : "."}
+      <p className="snap-copyright">
+        Copyright © 2027 EIHRTeam. Some Rights Reserved.
       </p>
       <p>
-        {t.sourceLicense}{" "}
+        Without further notice, contents are licensed under{" "}
+        <a {...contentLicenseLink}>
+          Creative Commons Attribution-NonCommercial-ShareAlike 3.0 China
+          Mainland
+        </a>
+        .
+      </p>
+      <p>
+        Source code of the Snapshot website licensed under the{" "}
         <a
           href="https://github.com/EIHRTeam/snapshot-public/blob/main/LICENSE"
           target="_blank"
           rel="noreferrer"
         >
-          {t.sourceLicenseName}
+          Apache License, Version 2.0
         </a>
-        {lang === "zh" ? "。" : "."}
+        .
       </p>
       <p className="snap-filings" lang="zh-CN">
         <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">

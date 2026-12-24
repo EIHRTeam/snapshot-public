@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import {
   type Locale,
+  type GallerySection,
   type Character,
   type Asset,
   copy,
@@ -10,6 +11,7 @@ import {
   initialFilters,
   toggleAssets,
 } from "./catalog";
+import { useLanguage } from "@/app/language";
 import { useDownloads } from "./downloads";
 import { TopBar } from "./TopBar";
 import { GalleryFooter } from "./GalleryFooter";
@@ -44,12 +46,14 @@ function useBatchFade<T extends string | number>(content: T | null) {
 
 export function Gallery({
   characters,
+  section = "characters",
   initialLanguage = "en",
 }: {
   characters: Character[];
+  section?: GallerySection;
   initialLanguage?: Locale;
 }) {
-  const [lang, setLang] = useState(initialLanguage);
+  const [lang, setLang] = useLanguage(initialLanguage);
   const [filters, setFilters] = useState(initialFilters);
   const [selected, setSelected] = useState(new Set<string>());
   const [open, setOpen] = useState<{
@@ -59,6 +63,7 @@ export function Gallery({
   const [review, setReview] = useState(false);
   const downloads = useDownloads();
   const t = copy[lang];
+  const gallery = t.galleries[section];
   const kinds = [
     ...new Set(characters.flatMap((c) => c.images.map((image) => image.kind))),
   ];
@@ -79,9 +84,9 @@ export function Gallery({
   );
   return (
     <div className="snapshot" lang={lang === "zh" ? "zh-CN" : "en"}>
-      <TopBar lang={lang} onLanguage={setLang} />
+      <TopBar section={section} lang={lang} onLanguage={setLang} />
       <main className="snap-shell snap-main">
-        <h1>{review ? t.review : t.title}</h1>
+        <h1>{review ? t.review : gallery.title}</h1>
         {review ? (
           <button className="snap-back" onClick={() => setReview(false)}>
             ← {t.back}
@@ -89,6 +94,7 @@ export function Gallery({
         ) : (
           <GalleryToolbar
             lang={lang}
+            section={section}
             filters={filters}
             onChange={setFilters}
             kinds={kinds}
@@ -111,14 +117,14 @@ export function Gallery({
         </div>
         {!visible.length && (
           <div className="snap-empty" role="status">
-            {t.empty}
+            {gallery.empty}
             <button onClick={() => setFilters(initialFilters)}>
               {t.reset}
             </button>
           </div>
         )}
       </main>
-      <GalleryFooter lang={lang} />
+      <GalleryFooter />
       {batch.content !== null && (
         <aside className="snap-batch" ref={batch.ref} inert={batch.inert}>
           {typeof batch.content === "string" ? (

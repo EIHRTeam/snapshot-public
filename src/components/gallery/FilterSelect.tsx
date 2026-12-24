@@ -2,6 +2,8 @@ import { Select } from "@base-ui/react/select";
 import { Check, ChevronDown } from "lucide-react";
 import "./gallery.css";
 
+type Option = { value: string; label: string; lang?: string };
+
 export function FilterSelect({
   allLabel,
   options,
@@ -10,7 +12,7 @@ export function FilterSelect({
   onChange,
 }: {
   allLabel: string;
-  options: { value: string; label: string }[];
+  options: Option[];
   value: string;
   valuePrefix?: string;
   onChange: (value: string) => void;
@@ -29,28 +31,42 @@ export function FilterSelect({
         </Select.Value>
         <ChevronDown size={18} strokeWidth={1.8} aria-hidden="true" />
       </Select.Trigger>
-      <Select.Portal>
-        <Select.Positioner
-          className="snap-filter-positioner"
-          align="start"
-          alignItemWithTrigger={false}
-        >
-          <Select.Popup className="snap-filter-menu">
-            {items.map((item) => (
-              <Select.Item
-                key={item.value}
-                value={item.value}
-                className="snap-filter-option"
-              >
-                <Select.ItemText>{item.label}</Select.ItemText>
-                <Select.ItemIndicator>
-                  <Check size={18} strokeWidth={1.8} aria-hidden="true" />
-                </Select.ItemIndicator>
-              </Select.Item>
-            ))}
-          </Select.Popup>
-        </Select.Positioner>
-      </Select.Portal>
+      <SelectOptions items={items} />
     </Select.Root>
+  );
+}
+
+export function SelectOptions({
+  items,
+  align = "start",
+  container,
+}: {
+  items: Option[];
+  align?: "start" | "end";
+  container?: Select.Portal.Props["container"];
+}) {
+  return (
+    <Select.Portal container={container}>
+      <Select.Positioner
+        className="snap-filter-positioner"
+        align={align}
+        alignItemWithTrigger={false}
+      >
+        <Select.Popup className="snap-filter-menu">
+          {items.map((item) => (
+            <Select.Item
+              key={item.value}
+              value={item.value}
+              className="snap-filter-option"
+            >
+              <Select.ItemText lang={item.lang}>{item.label}</Select.ItemText>
+              <Select.ItemIndicator>
+                <Check size={18} strokeWidth={1.8} aria-hidden="true" />
+              </Select.ItemIndicator>
+            </Select.Item>
+          ))}
+        </Select.Popup>
+      </Select.Positioner>
+    </Select.Portal>
   );
 }
