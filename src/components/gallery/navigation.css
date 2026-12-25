@@ -142,19 +142,6 @@ html:has(.snap-menu[open]) {
     width: calc(1.8 * var(--nav-unit));
     height: auto;
   }
-  .snap-menu-icon path {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .snap-menu-icon path:first-child {
-    transform: translateY(7px) rotate(45deg);
-  }
-  .snap-menu-icon path:nth-child(2) {
-    transform: scaleX(0);
-  }
-  .snap-menu-icon path:last-child {
-    transform: translateY(-7px) rotate(-45deg);
-  }
   .snap-mobile-nav {
     font-size: calc(2 * var(--nav-unit));
     font-weight: 300;
@@ -211,21 +198,12 @@ html:has(.snap-menu[open]) {
     clip-path: inset(0);
     transition: clip-path var(--menu-duration) ease-in-out;
   }
-  .snap-menu-icon path {
-    transition: transform var(--menu-duration) ease-in-out;
-  }
   .snap-menu[data-closing] {
     clip-path: var(--menu-closed);
-  }
-  .snap-menu[data-closing] .snap-menu-icon path {
-    transform: none;
   }
   @starting-style {
     .snap-menu[open] {
       clip-path: var(--menu-closed);
-    }
-    .snap-menu[open] .snap-menu-icon path {
-      transform: none;
     }
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef, useState } from "react";
-import { Check, X } from "lucide-react";
+import { Checkmark, Close } from "@carbon/icons-react";
 import {
   type Locale,
   type GallerySection,
@@ -139,7 +139,7 @@ export function Gallery({
                   onClick={downloads.dismiss}
                   aria-label={t.close}
                 >
-                  <X size={18} />
+                  <Close size={20} />
                 </button>
               )}
             </>
@@ -154,7 +154,7 @@ export function Gallery({
                 aria-pressed={review}
                 title={review ? t.back : t.review}
               >
-                <Check size={18} strokeWidth={2.5} aria-hidden="true" />
+                <Checkmark size={18} aria-hidden="true" />
                 {batch.content} {t.selected}
               </button>
               <button
@@ -173,7 +173,7 @@ export function Gallery({
                 aria-label={t.remove}
                 title={t.remove}
               >
-                <X size={18} />
+                <Close size={20} />
               </button>
             </>
           )}

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Select } from "@base-ui/react/select";
+import { Aperture, ChevronDown, Close, Menu } from "@carbon/icons-react";
 import { SelectOptions } from "./FilterSelect";
-import { Aperture, ChevronDown, Menu } from "lucide-react";
 import {
   type DocumentSection,
   type GallerySection,
@@ -101,7 +101,7 @@ export function TopBar({
       rel="noreferrer"
       aria-label="Snapshot · EIHRTeam"
     >
-      <Aperture size={27} strokeWidth={1.6} />
+      <Aperture size={27} />
       Snapshot
     </a>
   );
@@ -148,7 +148,7 @@ export function TopBar({
         >
           <Select.Trigger className="snap-filter" aria-label={t.language}>
             <Select.Value />
-            <ChevronDown size={18} strokeWidth={1.8} aria-hidden="true" />
+            <ChevronDown size={18} aria-hidden="true" />
           </Select.Trigger>
           <SelectOptions
             items={languages}
@@ -178,7 +178,7 @@ export function TopBar({
           aria-haspopup="dialog"
           onClick={toggleMenu}
         >
-          <Menu size={26} strokeWidth={1.5} />
+          <Menu size={26} />
         </button>
       </div>
       <dialog
@@ -198,7 +198,7 @@ export function TopBar({
             aria-label={t.closeMenu}
             onClick={toggleMenu}
           >
-            <Menu className="snap-menu-icon" size={26} strokeWidth={1.5} />
+            <Close size={26} />
           </button>
         </div>
         <nav className="snap-mobile-nav" aria-label={t.navigation}>

@@ -1,4 +1,4 @@
-import { Check, ImageOff } from "lucide-react";
+import { Checkmark, NoImage } from "@carbon/icons-react";
 import { useId, useState, useSyncExternalStore } from "react";
 import { type Asset, type Locale, copy } from "./catalog";
 import { supportsGalleryThumbnail } from "./thumbnail-support";
@@ -74,14 +74,14 @@ export function CharacterTile({
           <span className="snap-thumbnail-pending" aria-hidden="true" />
         ) : resolvedThumbnailState === "unsupported" ? (
           <span className="snap-thumbnail-error" id={errorId}>
-            <ImageOff size={25} aria-hidden="true" />
+            <NoImage size={25} aria-hidden="true" />
             <span className="snap-thumbnail-error-title">
               {t.thumbnailUnsupported}
             </span>
             <span>{t.thumbnailUnsupportedHelp}</span>
           </span>
         ) : resolvedThumbnailState === "error" ? (
-          <ImageOff size={25} aria-label={t.error} />
+          <NoImage size={25} aria-label={t.error} />
         ) : (
           <img
             src={thumbnailUrl}
@@ -100,7 +100,7 @@ export function CharacterTile({
         data-visible={selectionMode}
         onClick={onToggle}
       >
-        <Check size={23} strokeWidth={2.5} aria-hidden="true" />
+        <Checkmark size={23} aria-hidden="true" />
       </button>
     </div>
   );

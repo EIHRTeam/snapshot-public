@@ -1,14 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
+  Add,
   ChevronLeft,
   ChevronRight,
+  Close,
   Download,
-  ImageOff,
-  LoaderCircle,
-  Minus,
-  Plus,
-  X,
-} from "lucide-react";
+  InProgress,
+  NoImage,
+  Subtract,
+} from "@carbon/icons-react";
 import { copy, type Character, type Locale } from "./catalog";
 import { useDownloads } from "./downloads";
 import "./gallery.css";
@@ -227,7 +227,7 @@ export function ImageViewer({
         )}
         {status === "failed" ? (
           <div className="snap-empty" role="alert">
-            <ImageOff />
+            <NoImage size={24} aria-hidden="true" />
             {t.error}
             <button onClick={() => move(index)}>{t.retry}</button>
           </div>
@@ -250,7 +250,7 @@ export function ImageViewer({
           />
         )}
         {status === "loading" && (
-          <LoaderCircle className="snap-loading" aria-hidden="true" size={24} />
+          <InProgress className="snap-loading" aria-hidden="true" size={24} />
         )}
       </div>
 
@@ -261,7 +261,7 @@ export function ImageViewer({
           title={t.close}
           aria-label={t.close}
         >
-          <X size={24} />
+          <Close size={32} />
         </button>
         <button
           className="snap-download"
@@ -271,7 +271,7 @@ export function ImageViewer({
           onClick={() => downloads.save([current])}
         >
           {busy ? (
-            <LoaderCircle className="snap-spin" size={20} />
+            <InProgress className="snap-spin" size={20} />
           ) : (
             <Download size={20} />
           )}
@@ -285,7 +285,7 @@ export function ImageViewer({
             aria-label={t.previous}
             title={t.previous}
           >
-            <ChevronLeft size={34} strokeWidth={1.5} />
+            <ChevronLeft size={34} />
           </button>
           <button
             className="snap-arrow next"
@@ -293,7 +293,7 @@ export function ImageViewer({
             aria-label={t.next}
             title={t.next}
           >
-            <ChevronRight size={34} strokeWidth={1.5} />
+            <ChevronRight size={34} />
           </button>
           <div className="snap-film">
             {images.map((img, i) => (
@@ -318,7 +318,7 @@ export function ImageViewer({
           title={t.minus}
           onClick={() => setView((v) => changeZoom(v, -25))}
         >
-          <Minus size={19} />
+          <Subtract size={24} />
         </button>
         <button
           aria-label={t.fitToView}
@@ -333,7 +333,7 @@ export function ImageViewer({
           title={t.plus}
           onClick={() => setView((v) => changeZoom(v, 25))}
         >
-          <Plus size={19} />
+          <Add size={24} />
         </button>
       </div>
       {downloads.state === "failed" && (

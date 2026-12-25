@@ -1,12 +1,14 @@
 "use client";
 
+import { ArrowUpRight } from "@carbon/icons-react";
 import { useLanguage } from "@/app/language";
 import { type DocumentSection, type Locale, copy } from "./catalog";
+import { DocumentContent } from "./DocumentContent";
 import { GalleryFooter } from "./GalleryFooter";
 import { TopBar } from "./TopBar";
 import "./gallery.css";
 
-const team = "https://eihrteam.org/";
+const team = "https://github.com/EIHRTeam";
 const contentLicense =
   "https://creativecommons.org/licenses/by-nc-sa/3.0/cn/legalcode.zh-hans";
 const sourceLicense =
@@ -16,13 +18,20 @@ const documents = {
   en: {
     about: [
       {
-        heading: "The archive",
-        body: "Snapshot collects images of characters, weapons and threats from Arknights: Endfield. Search by English or Chinese name, filter by image type or game version, and select one or more originals to download.",
+        body: "The Snapshot project is a collection of images about characters, weapons and threats from <i>Arknights: Endfield</i>, which intended to provide a comprehensive and easy-to-get resource for the community and content creators.\nSnapshot is a free and open source project, anyone may leaglly use, adopt and redistribute the source code of this website, in compliance with the terms of the Apache License, Version 2.0.",
       },
       {
-        heading: "The team",
-        body: "Endfield Industries Human Resource Team (EIHRTeam) is a group of players who contribute to the SKLAND Arknights: Endfield Wiki. We built this archive to share the images we use in the wiki.",
-        link: { text: "Visit EIHRTeam", href: team },
+        heading: "Credits",
+        body: "We would like to extend our gratitude to the following individuals for their contributions and support to this project:<ul><li>曾小皮 - Technological Support</li><li>咸、 - UI Design Advisory</li></ul>",
+      },
+      {
+        heading: "About Us",
+        body: "Endfield Industries Human Resource Team (EIHRTeam) is the Joint Engineering Working Group of the Arknights: Endfield Wiki Editorial Team at the game's official community platform SKLAND, dedicated to documenting and building around the game.",
+        link: { text: "Visit GitHub", href: team },
+      },
+      {
+        heading: "Disclaimer",
+        body: "The Endfield Industries Human Resource Team (EIHRTeam) is a organisation formed by players; it has no financial ties or affiliation with Shanghai Hypergryph Network Technology Co., Ltd. or its associated entities (Hypergryph); it is not endorsed by Hypergryph, and its actions do not represent the views of Hypergryph.",
       },
     ],
     copyright: [
@@ -82,16 +91,36 @@ export function ArchiveDocument({
 }) {
   const [lang, setLang] = useLanguage(initialLanguage);
   const t = copy[lang];
+  const commit = process.env.NEXT_PUBLIC_BUILD_COMMIT ?? "unknown";
+  const buildTime = process.env.NEXT_PUBLIC_BUILD_TIME ?? "unknown";
   return (
     <div className="snapshot" lang={lang === "zh" ? "zh-CN" : "en"}>
       <TopBar section={section} lang={lang} onLanguage={setLang} />
       <main className="snap-shell snap-main snap-document">
-        <h1>{section === "about" ? t.about : t.copyrightTitle}</h1>
+        {section === "about" ? (
+          <>
+            <h1>Snapshot</h1>
+            <p className="snap-document-meta">
+              A Endfield Industries Human Resource Team Project
+              <br />
+              Commit: {commit}
+              <br />
+              Build Time: {buildTime} UTC+8
+            </p>
+          </>
+        ) : (
+          <h1>{t.copyrightTitle}</h1>
+        )}
         {documents[lang][section].map(({ heading, body, link }) => (
           <section key={heading}>
             <h2>{heading}</h2>
-            <p>{body}</p>
-            {link && <a href={link.href}>{link.text} ↗</a>}
+            <DocumentContent body={body} />
+            {link && (
+              <a href={link.href}>
+                <span>{link.text}</span>
+                <ArrowUpRight size="1em" aria-hidden="true" />
+              </a>
+            )}
           </section>
         ))}
       </main>

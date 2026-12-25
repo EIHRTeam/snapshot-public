@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Checkmark } from "@carbon/icons-react";
 import { useId } from "react";
 import { type Asset, type Character, type Locale, copy } from "./catalog";
 import { CharacterTile } from "./CharacterTile";
@@ -44,9 +44,7 @@ export function CharacterRow({
           aria-label={label + " · " + name + " (" + images.length + ")"}
           onClick={() => onToggle(images)}
         >
-          <span aria-hidden="true">
-            {all && <Check size={18} strokeWidth={2.5} />}
-          </span>
+          <span aria-hidden="true">{all && <Checkmark size={18} />}</span>
           {label}
         </button>
       </div>

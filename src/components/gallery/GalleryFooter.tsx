@@ -17,7 +17,7 @@ export function GalleryFooter() {
         Copyright © 2027 EIHRTeam. Some Rights Reserved.
       </p>
       <p>
-        Without further notice, contents are licensed under{" "}
+        Unless otherwise stated, contents are licensed under{" "}
         <a {...contentLicenseLink}>
           Creative Commons Attribution-NonCommercial-ShareAlike 3.0 China
           Mainland

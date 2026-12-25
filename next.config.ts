@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
+import { createBuildInfo } from "./src/lib/build-info";
+
+const buildInfo = createBuildInfo();
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  env: {
+    NEXT_PUBLIC_BUILD_COMMIT: buildInfo.commit,
+    NEXT_PUBLIC_BUILD_TIME: buildInfo.buildTime,
+  },
   output: "export",
   images: {
     unoptimized: true,

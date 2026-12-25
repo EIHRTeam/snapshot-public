@@ -42,8 +42,11 @@ General assets preview and distribution site for the SKLAND _Arknights: Endfield
 ## Legal
 
 Copyright © 2026 Endfield Industries Human Resource Team.  
-Licensed under [Apache License, Version 2.0](LICENSE).
+Some Rights Reserved.
 
-All contents on this website, without further notice, are licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 3.0 China Mainland](https://creativecommons.org/licenses/by-nc-sa/3.0/cn/legalcode.zh-hans).
+Source code licensed under [Apache License, Version 2.0](LICENSE).  
+Design (typography, colors, layout, and other visual elements) licensed under [Creative Commons Attribution-ShareAlike 3.0 China Mainland](https://creativecommons.org/licenses/by-sa/3.0/cn/legalcode.zh-hans).
+
+All contents on this website, unless otherwise stated, are licensed under [Creative Commons Attribution-NonCommercial 3.0 China Mainland](https://creativecommons.org/licenses/by-nc/3.0/cn/legalcode.zh-hans).
 
 The Endfield Industries Human Resource Team (EIHRTeam) is a organisation formed by players; it has no financial ties or affiliation with Shanghai Hypergryph Network Technology Co., Ltd. or its associated entities (Hypergryph); it is not endorsed by Hypergryph, and its actions do not represent the views of Hypergryph.

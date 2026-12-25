@@ -1,4 +1,4 @@
-import { Search, X } from "lucide-react";
+import { Close, Search } from "@carbon/icons-react";
 import {
   type GallerySection,
   type Filters,
@@ -47,7 +47,7 @@ export function GalleryToolbar({
         />
       </div>
       <div className="snap-search">
-        <Search size={19} strokeWidth={1.7} />
+        <Search size={20} />
         <input
           aria-label={search}
           type="search"
@@ -61,7 +61,7 @@ export function GalleryToolbar({
             onClick={() => onChange({ ...filters, query: "" })}
             aria-label={t.clear}
           >
-            <X size={16} />
+            <Close size={20} />
           </button>
         )}
       </div>

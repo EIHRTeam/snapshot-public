@@ -1,5 +1,5 @@
 import { Select } from "@base-ui/react/select";
-import { Check, ChevronDown } from "lucide-react";
+import { Checkmark, ChevronDown } from "@carbon/icons-react";
 import "./gallery.css";
 
 type Option = { value: string; label: string; lang?: string };
@@ -29,7 +29,7 @@ export function FilterSelect({
         <Select.Value>
           {value && valuePrefix ? valuePrefix + " " + value : undefined}
         </Select.Value>
-        <ChevronDown size={18} strokeWidth={1.8} aria-hidden="true" />
+        <ChevronDown size={18} aria-hidden="true" />
       </Select.Trigger>
       <SelectOptions items={items} />
     </Select.Root>
@@ -61,7 +61,7 @@ export function SelectOptions({
             >
               <Select.ItemText lang={item.lang}>{item.label}</Select.ItemText>
               <Select.ItemIndicator>
-                <Check size={18} strokeWidth={1.8} aria-hidden="true" />
+                <Checkmark size={18} aria-hidden="true" />
               </Select.ItemIndicator>
             </Select.Item>
           ))}
