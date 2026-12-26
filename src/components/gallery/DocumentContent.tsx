@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "@carbon/icons-react";
 import { parseDocumentBody, type DocumentInline } from "./document-content";
 import "./gallery.css";
 
@@ -11,7 +10,6 @@ function renderInline(content: DocumentInline[]) {
       return (
         <a key={index} href={part.href}>
           <span>{renderInline(part.content)}</span>
-          <ArrowUpRight size="1em" aria-hidden="true" />
         </a>
       );
     }

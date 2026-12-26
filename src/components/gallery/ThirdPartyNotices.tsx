@@ -28,8 +28,8 @@ const noticesCopy = {
     original: "Original text",
   },
   zh: {
-    title: "第三方软件声明",
-    intro: "Snapshot 的诞生离不开以下第三方软件和字体的支持。",
+    title: "开放源代码许可",
+    intro: "Snapshot 的诞生离不开以下开源软件和字体的支持。",
     read: "阅读许可证",
     source: "源代码",
     other: "展开",

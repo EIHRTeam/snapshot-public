@@ -94,16 +94,15 @@ export function TopBar({
   }
 
   const brand = (
-    <a
+    <Link
       className="snap-brand"
-      href="https://eihrteam.org/"
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Snapshot · EIHRTeam"
+      href="/"
+      onClick={closeMenu}
+      aria-label="Snapshot"
     >
       <Aperture size={27} />
       Snapshot
-    </a>
+    </Link>
   );
 
   const galleries = (

@@ -68,9 +68,20 @@ describe("document content markup", () => {
       createElement(DocumentContent, { body }),
     );
     expect(markup.match(/<a href="/g)).toHaveLength(2);
-    expect(markup.match(/<svg/g)).toHaveLength(2);
+    expect(markup).not.toContain("<svg");
     expect(markup).toContain(
-      '<a href="https://example.com/two"><span><i>two</i></span>',
+      '<a href="https://example.com/two"><span><i>two</i></span></a>',
+    );
+  });
+
+  it("renders links in list items without an arrow", () => {
+    const markup = renderToStaticMarkup(
+      createElement(DocumentContent, {
+        body: '<ul><li><a href="https://example.com">贡献者</a> - 技术支持</li></ul>',
+      }),
+    );
+    expect(markup).toBe(
+      '<ul><li><a href="https://example.com"><span>贡献者</span></a> - 技术支持</li></ul>',
     );
   });
 

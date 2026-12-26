@@ -9,7 +9,7 @@ The Gallery prototype is complete. Use commit `a978660` on `main` as the referen
 - Visitors browse, preview and download original files individually or in batches. Third-party sites must not be able to embed the hosted images. Keep copy-URL and embed actions out of the UI.
 - Static export is the primary deployment target. The same gallery must also support Vercel SSR. Core browsing and downloads must work without a running Next.js server on the static host.
 - English is the default language. Support Simplified Chinese throughout, including controls, accessible names and error messages. The footer is an intentional exception: keep its canonical English legal wording and Chinese registration details fixed across languages.
-- The project owner reviews visual changes in Storybook. Build reusable components, share design tokens and give every component a story. Keep the existing Next.js, React, TypeScript, Tailwind CSS and Base UI stack. Get approval before using shadcn/ui in the gallery. TanStack is optional if a concrete need arises.
+- The project owner reviews visual changes in Storybook. Build reusable components, share design tokens and give every component a story. Keep the existing Next.js, React, TypeScript, Tailwind CSS and Base UI stack. Do not reintroduce shadcn/ui-generated wrappers. TanStack is optional if a concrete need arises.
 
 ## Run the prototype
 

@@ -15,16 +15,12 @@ describe("third-party notices", () => {
       "Apache-2.0",
     ]);
     const all = groups.flatMap(({ id, packages, additional }) => {
-      expect(packages.length).toBeGreaterThan(0);
-      if (additional.length) {
-        for (const pkg of packages) {
-          expect(pkg.direct && pkg.scopes.includes("runtime")).toBe(true);
-        }
-        for (const pkg of additional) {
-          expect(pkg.direct && pkg.scopes.includes("runtime")).toBe(false);
-        }
-      }
       const entries = [...packages, ...additional];
+      expect(packages).toHaveLength(Math.min(5, entries.length));
+      const direct = entries.filter(
+        (pkg) => pkg.direct && pkg.scopes.includes("runtime"),
+      );
+      expect(entries.slice(0, direct.length)).toEqual(direct);
       expect(entries.every((pkg) => pkg.licenseId === id)).toBe(true);
       return entries;
     });

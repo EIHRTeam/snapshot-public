@@ -50,9 +50,10 @@ Use the pinned pnpm version for installs and scripts. [The workspace settings](p
 Copyright © 2026 Endfield Industries Human Resource Team.  
 Some Rights Reserved.
 
-Source code licensed under [Apache License, Version 2.0](LICENSE).  
-Design (typography, colors, layout, and other visual elements) licensed under [Creative Commons Attribution-ShareAlike 3.0 China Mainland](https://creativecommons.org/licenses/by-sa/3.0/cn/legalcode.zh-hans).
+Unless otherwise noted, images, videos, text and other site content are licensed under [Creative Commons Attribution-NonCommercial 3.0 China Mainland](https://creativecommons.org/licenses/by-nc/3.0/cn/legalcode.zh-hans).
 
-All contents on this website, unless otherwise stated, are licensed under [Creative Commons Attribution-NonCommercial 3.0 China Mainland](https://creativecommons.org/licenses/by-nc/3.0/cn/legalcode.zh-hans).
+The interface design, including layout, typography and colors, is licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 3.0 China Mainland](https://creativecommons.org/licenses/by-nc-sa/3.0/cn/legalcode.zh-hans).
+
+The website’s source code is licensed under the [Apache License, Version 2.0](LICENSE).
 
 The Endfield Industries Human Resource Team (EIHRTeam) is a organisation formed by players; it has no financial ties or affiliation with Shanghai Hypergryph Network Technology Co., Ltd. or its associated entities (Hypergryph); it is not endorsed by Hypergryph, and its actions do not represent the views of Hypergryph.

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "2026-12-25.1",
+  "category": "characters",
+  "baseUrl": "https://cdn.cos.endfield.org.cn/characters-preview/",
+  "licenses": {
+    "cc-by-nc": {
+      "name": "Creative Commons Attribution-NonCommercial 3.0 China Mainland",
+      "url": "https://creativecommons.org/licenses/by-nc/3.0/cn"
+    },
+    "cc-by-sa-nc": {
+      "name": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 China Mainland",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/cn"
+    },
+    "all-rights-reserved": {
+      "name": "All Rights Reserved. Redistribution and use are strictly prohibited without permission.",
+      "url": ""
+    }
+  },
+  "items": [
+    {
+      "id": "chr_0003_endminf",
+      "name": {
+        "en": "Endministrator (Female)",
+        "zh-Hans": "管理员（女）"
+      },
+      "version": "1.0",
+      "images": [
+        {
+          "license": "cc-by-nc",
+          "thumbnail": "chr_0003_endminf/thumbnail/000.avif",
+          "original": "chr_0003_endminf/000.png"
+        }
+      ]
+    }
+  ]
+}

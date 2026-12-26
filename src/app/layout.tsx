@@ -8,14 +8,14 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
 export const metadata: Metadata = {
   title: {
-    default: "Characters · Snapshot",
-    template: "%s · Snapshot",
+    default: "Characters | Snapshot",
+    template: "%s | Snapshot",
   },
   icons: {
     icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
   },
   description:
-    "General assets preview and distribution site for the SKLAND Arknights: Endfield Wiki Editional Team.",
+    "View and download high quality images of characters, weapons and threats from Arknights: Endfield.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

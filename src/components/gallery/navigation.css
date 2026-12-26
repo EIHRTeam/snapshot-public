@@ -27,6 +27,8 @@
   font-size: 20px;
   font-weight: 400;
   letter-spacing: -0.055em;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .snap-desktop-nav,
 .snap-desktop-nav .snap-nav-group {

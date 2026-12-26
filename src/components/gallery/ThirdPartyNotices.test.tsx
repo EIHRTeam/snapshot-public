@@ -1,10 +1,32 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ThirdPartyNotices } from "./ThirdPartyNotices";
-import { getNoticeGroups } from "./third-party-notices";
+import { getNoticeGroups, getThirdPartyNotices } from "./third-party-notices";
 
 describe("Third Party Notice page", () => {
   const groups = getNoticeGroups();
+
+  it.each([5, 6])(
+    "shows only the first five of %i packages before expansion",
+    (count) => {
+      const data = getThirdPartyNotices();
+      const packages = data.packages
+        .filter((pkg) => pkg.licenseId === "mit")
+        .slice(0, count);
+      const groups = getNoticeGroups({ ...data, packages });
+      const html = renderToStaticMarkup(<ThirdPartyNotices groups={groups} />);
+      const [visible, hidden] = html.split(
+        '<details class="snap-notice-more">',
+      );
+      expect(visible.match(/class="snap-notice-package"/g)).toHaveLength(5);
+      if (count === 5) {
+        expect(hidden).toBeUndefined();
+      } else {
+        expect(hidden).toContain("Expand (1)");
+        expect(hidden.match(/class="snap-notice-package"/g)).toHaveLength(1);
+      }
+    },
+  );
 
   it("links each license group to its text and each package to its source", () => {
     const html = renderToStaticMarkup(<ThirdPartyNotices groups={groups} />);
