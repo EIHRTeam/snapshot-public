@@ -1,4 +1,7 @@
+overrides:
+  "@ibm/telemetry-js": "-"
 allowBuilds:
+  # Both Carbon postinstall scripts only run ibmtelemetry.
   "@carbon/icon-helpers": false
   "@carbon/icons-react": false
   esbuild: true

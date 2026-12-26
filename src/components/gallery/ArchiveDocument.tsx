@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "@carbon/icons-react";
+import Link from "next/link";
 import { useLanguage } from "@/app/language";
 import { type DocumentSection, type Locale, copy } from "./catalog";
 import { DocumentContent } from "./DocumentContent";
@@ -46,6 +47,11 @@ const documents = {
         link: { text: "Read the Apache License", href: sourceLicense },
       },
       {
+        heading: "Third-party software",
+        body: "License notices for the open-source packages and fonts used by Snapshot are published with the original license texts.",
+        link: { text: "Third Party Notice", href: "/copyright/third-patry" },
+      },
+      {
         heading: "Independence",
         body: "EIHRTeam has no financial ties to or affiliation with Shanghai Hypergryph Network Technology Co., Ltd. or its associated entities. Hypergryph does not endorse the team, and the team does not speak for Hypergryph.",
       },
@@ -73,6 +79,11 @@ const documents = {
         heading: "源代码",
         body: "Snapshot 的源代码采用 Apache 许可协议 2.0 版。",
         link: { text: "阅读 Apache 许可协议", href: sourceLicense },
+      },
+      {
+        heading: "第三方软件",
+        body: "Snapshot 使用的开源软件包及字体的许可证声明与许可证原文单独发布。",
+        link: { text: "第三方软件声明", href: "/copyright/third-patry" },
       },
       {
         heading: "独立性声明",
@@ -116,10 +127,10 @@ export function ArchiveDocument({
             <h2>{heading}</h2>
             <DocumentContent body={body} />
             {link && (
-              <a href={link.href}>
+              <Link href={link.href}>
                 <span>{link.text}</span>
                 <ArrowUpRight size="1em" aria-hidden="true" />
-              </a>
+              </Link>
             )}
           </section>
         ))}

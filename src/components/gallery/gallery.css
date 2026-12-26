@@ -10,7 +10,7 @@
   --snap-hairline: #b8bbc1;
   --snap-gutter: clamp(22px, 6vw, 112px);
   --snap-font:
-    var(--font-sans, "Helvetica Neue"), "Helvetica Neue", Arial, "PingFang SC",
+    var(--font-geist, "Geist"), "Helvetica Neue", Arial, "PingFang SC",
     sans-serif;
 }
 :where(
@@ -99,9 +99,11 @@
   margin: 0;
 }
 .snapshot:lang(zh) h1 {
-  font-size: clamp(64px, 7.2vw, 112px);
   letter-spacing: -0.025em;
   line-height: 1.22;
+}
+.snap-main:lang(zh):not(.snap-document) h1 {
+  font-size: clamp(64px, 7.2vw, 112px);
 }
 .snap-tools {
   justify-content: space-between;
@@ -550,7 +552,7 @@
   .snap-main h1 {
     font-size: clamp(34px, 10.5vw, 56px);
   }
-  .snapshot:lang(zh) h1 {
+  .snap-main:lang(zh):not(.snap-document) h1 {
     font-size: clamp(42px, 13.5vw, 64px);
   }
   .snap-tools {
@@ -656,9 +658,12 @@
   font-size: 12px;
   line-height: 1.65;
 }
-.snap-document section {
+.snap-document section,
+.snap-document-intro {
   max-width: 68ch;
   margin-top: clamp(32px, 4vw, 56px);
+}
+.snap-document {
   font-size: clamp(16px, 1.4vw, 19px);
   line-height: 1.7;
 }
@@ -710,4 +715,11 @@
 }
 .snap-document a:hover {
   color: var(--snap-dim);
+}
+.snap-document .snap-document-back {
+  margin-top: 0;
+  margin-bottom: clamp(24px, 3.6vw, 44px);
+}
+.snap-license {
+  overflow-wrap: anywhere;
 }

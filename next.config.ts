@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 import { createBuildInfo } from "./src/lib/build-info";
 
+// Also opt out when Next.js loads this project outside pnpm.
+process.env.NEXT_TELEMETRY_DISABLED = "1";
+
 const buildInfo = createBuildInfo();
 
 const nextConfig: NextConfig = {

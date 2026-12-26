@@ -20,6 +20,11 @@ General assets preview and distribution site for the SKLAND _Arknights: Endfield
 | `pnpm fmt`             | Run Oxfmt                                                          |
 | `pnpm test`            | Run Vitest                                                         |
 | `pnpm typecheck`       | Generate Next.js route types and run TypeScript type-checking only |
+| `pnpm licenses:update` | Regenerate the third-party notices and bundled license texts       |
+
+## Telemetry
+
+Use the pinned pnpm version for installs and scripts. [The workspace settings](pnpm-workspace.yaml) exclude `@ibm/telemetry-js` and block both Carbon telemetry hooks. [The pnpm hook](.pnpmfile.mjs) sets the IBM, Next.js, Storybook and OpenTelemetry opt-outs before dependency scripts and project commands start, locally and in CI. It also sets `DO_NOT_TRACK=1` for tools that honor it.
 
 ## Project Structure
 
@@ -27,11 +32,12 @@ General assets preview and distribution site for the SKLAND _Arknights: Endfield
 .
 ├── .storybook/          # Storybook configuration
 ├── public/              # Static files served from the site root
+├── scripts/             # Repository maintenance scripts
 ├── src/
 │   ├── app/             # App Router: layout, pages and global styles
-│   ├── components/ui/   # shadcn/ui components (Base UI)
+│   ├── components/ui/   # Shared UI primitives built with Base UI
+│   ├── data/            # Generated third-party license inventory
 │   └── lib/utils.ts     # Shared utilities (cn helper)
-├── components.json      # shadcn/ui configuration
 ├── next.config.ts       # Next.js config: static export and React Compiler
 ├── postcss.config.mjs   # Tailwind CSS PostCSS setup
 ├── vitest.config.ts     # Vitest configuration

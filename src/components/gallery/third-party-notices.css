@@ -1,0 +1,106 @@
+.snap-notices {
+  --notice-inset: clamp(4px, 1vw, 12px);
+  --notice-row: clamp(46px, 4.7vw, 56px);
+}
+.snap-notices .snap-notice-link {
+  margin-top: 0;
+  white-space: nowrap;
+}
+.snap-notices .snap-notice-group {
+  max-width: none;
+  border-bottom: 1px solid var(--snap-line);
+  scroll-margin-top: 24px;
+}
+.snap-notice-group + .snap-notice-group {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.snap-notice-group > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-bottom: 0.8em;
+}
+.snap-notice-group > header h2 {
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+.snap-notice-package,
+.snap-notice-more {
+  border-top: 1px solid var(--snap-line);
+}
+.snap-notices summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  cursor: pointer;
+  list-style: none;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+}
+.snap-notices summary::-webkit-details-marker {
+  display: none;
+}
+.snap-notices :is(summary, pre):focus-visible {
+  outline: 2px solid var(--snap-ink);
+  outline-offset: -2px;
+}
+.snap-notices details[open] > summary svg {
+  transform: rotate(180deg);
+}
+.snap-notice-package > summary,
+.snap-notice-more > summary {
+  min-height: var(--notice-row);
+  padding: 7px var(--notice-inset);
+}
+.snap-notice-version {
+  flex-shrink: 0;
+  max-width: 42%;
+  margin-left: auto;
+  padding-right: clamp(4px, 2.6vw, 34px);
+  color: var(--snap-dim);
+  font-variant-numeric: tabular-nums;
+}
+.snap-notice-more > summary {
+  justify-content: space-between;
+  color: var(--snap-dim);
+}
+.snap-notice-details {
+  padding: 0 var(--notice-inset) 0.95em;
+  color: var(--snap-dim);
+  overflow-wrap: anywhere;
+}
+.snap-notice-source {
+  color: var(--snap-ink);
+}
+.snap-notice-file > summary {
+  width: fit-content;
+  max-width: 100%;
+  padding-block: 0.4em;
+  color: var(--snap-ink);
+}
+.snap-notice-file pre {
+  max-height: min(50dvh, 420px);
+  overflow: auto;
+  padding: 1em;
+  color: var(--snap-ink);
+  background: var(--snap-thumbnail-bg);
+  font-size: 13px;
+  white-space: pre-wrap;
+  tab-size: 2;
+}
+@media (hover: hover) {
+  .snap-notice-package > summary:hover,
+  .snap-notice-more > summary:hover {
+    background: var(--snap-thumbnail-bg);
+  }
+  .snap-notice-file > summary:hover {
+    color: var(--snap-dim);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .snap-notices summary svg {
+    transition: transform 160ms ease;
+  }
+}
