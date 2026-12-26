@@ -7,11 +7,11 @@ const meta = preview.meta({
   title: "Snapshot/FilterSelect",
   component: FilterSelect,
   args: {
-    allLabel: "All types",
+    allLabel: "All versions",
+    valuePrefix: "Version",
     options: [
-      { value: "single", label: "Single view" },
-      { value: "three", label: "Three views" },
-      { value: "model", label: "Model sheet" },
+      { value: "1.0", label: "1.0" },
+      { value: "1.1", label: "1.1" },
     ],
     value: "",
     onChange: fn(),
@@ -32,29 +32,25 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story({});
-export const Types = meta.story({
+export const Hover = meta.story({
   play: async ({ canvas, canvasElement, userEvent }) => {
     const page = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole("combobox"));
-    await userEvent.hover(
-      await page.findByRole("option", { name: "Single view" }),
-    );
+    await userEvent.hover(await page.findByRole("option", { name: "1.0" }));
     await expect(
       page.getByRole("option", { selected: true }),
-    ).toHaveTextContent("All types");
+    ).toHaveTextContent("All versions");
   },
 });
 export const Versions = meta.story({
   args: {
-    allLabel: "All versions",
-    options: [{ value: "original", label: "Original" }],
-    value: "original",
+    value: "1.0",
   },
   play: async ({ canvas, canvasElement, userEvent }) => {
     await userEvent.click(canvas.getByRole("combobox"));
     const page = within(canvasElement.ownerDocument.body);
     await expect(
       await page.findByRole("option", { selected: true }),
-    ).toHaveTextContent("Original");
+    ).toHaveTextContent("1.0");
   },
 });

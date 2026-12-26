@@ -29,7 +29,7 @@ Reuse `--snap-*` CSS variables. Provide English and Simplified Chinese labels, a
 
 Run `pnpm test` for interactive Vitest sessions or `pnpm exec vitest run` for a single pass. Place `*.test.ts` files beside the code they cover, following `catalog.test.ts`. CI sets no coverage threshold.
 
-Give each component a colocated `*.stories.tsx` story. For gallery changes, filter the local sample to **Three-view sheet**. Verify the viewer opens on image four of five and **Select all** selects all five.
+Give each component a colocated `*.stories.tsx` story. For gallery changes, choose version **1.0** and open **Three-view sheet**. Verify the viewer opens on image four of five and **Select all** selects all five. Repeat on the detail page and verify that returning restores the list's selection and position.
 
 ## Commits and Pull Requests
 

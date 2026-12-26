@@ -1,6 +1,6 @@
 "use client";
-import { useLayoutEffect, useRef, useState } from "react";
-import { Checkmark, Close } from "@carbon/icons-react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ArrowLeft, Checkmark, Close } from "@carbon/icons-react";
 import {
   type Locale,
   type GallerySection,
@@ -13,6 +13,12 @@ import {
 } from "./catalog";
 import { useLanguage } from "@/app/language";
 import { useDownloads } from "./downloads";
+import {
+  markDetail,
+  rememberList,
+  restorePosition,
+  savedList,
+} from "./gallery-history";
 import { TopBar } from "./TopBar";
 import { GalleryFooter } from "./GalleryFooter";
 import { GalleryToolbar } from "./GalleryToolbar";
@@ -44,30 +50,70 @@ function useBatchFade<T extends string | number>(content: T | null) {
   return { ref, inert, content: lastContent };
 }
 
-export function Gallery({
-  characters,
-  section = "characters",
-  initialLanguage = "en",
-}: {
-  characters: Character[];
+type GalleryProps = {
   section?: GallerySection;
   initialLanguage?: Locale;
-}) {
+} & (
+  | { characters: Character[]; detail?: never }
+  | { detail: Character; characters?: never }
+);
+
+const subscribe = () => () => {};
+
+export function Gallery(props: GalleryProps) {
+  // A navigation mounts a new session. For a hard reload, hydrate the static
+  // markup before applying the browser's saved entry.
+  const [saved] = useState(() =>
+    typeof window === "undefined" || props.detail
+      ? undefined
+      : savedList(props.section ?? "characters"),
+  );
+  const entry = useSyncExternalStore(
+    subscribe,
+    () => saved,
+    () => undefined,
+  );
+  return (
+    <GallerySession
+      key={entry ? "restored" : "initial"}
+      {...props}
+      entry={entry}
+    />
+  );
+}
+
+function GallerySession({
+  characters: items,
+  detail,
+  section = "characters",
+  initialLanguage = "en",
+  entry,
+}: GalleryProps & { entry: ReturnType<typeof savedList> }) {
+  const characters = detail ? [detail] : items;
+  const rows = useRef<HTMLDivElement>(null);
   const [lang, setLang] = useLanguage(initialLanguage);
-  const [filters, setFilters] = useState(initialFilters);
-  const [selected, setSelected] = useState(new Set<string>());
+  const [filters, setFilters] = useState(entry?.filters ?? initialFilters);
+  const [selected, setSelected] = useState(() => new Set(entry?.selected));
   const [open, setOpen] = useState<{
     character: Character;
     index: number;
   } | null>(null);
-  const [review, setReview] = useState(false);
+  const [review, setReview] = useState(entry?.review ?? false);
   const downloads = useDownloads();
   const t = copy[lang];
   const gallery = t.galleries[section];
-  const kinds = [
-    ...new Set(characters.flatMap((c) => c.images.map((image) => image.kind))),
-  ];
-  const versions = [...new Set(characters.map((c) => c.version))];
+  useLayoutEffect(() => {
+    if (detail) {
+      markDetail(section, detail.id);
+      return;
+    }
+    if (!entry) return;
+    // Restore scrolling after the saved rows have rendered.
+    const frame = requestAnimationFrame(() => {
+      if (rows.current) restorePosition(rows.current, entry);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [section, detail, entry]);
   const files = characters
     .flatMap((c) => c.images)
     .filter((img) => selected.has(img.id));
@@ -85,27 +131,48 @@ export function Gallery({
   return (
     <div className="snapshot" lang={lang === "zh" ? "zh-CN" : "en"}>
       <TopBar section={section} lang={lang} onLanguage={setLang} />
-      <main className="snap-shell snap-main">
-        <h1>{review ? t.review : gallery.title}</h1>
-        {review ? (
-          <button className="snap-back" onClick={() => setReview(false)}>
-            ← {t.back}
-          </button>
-        ) : (
-          <GalleryToolbar
-            lang={lang}
-            section={section}
-            filters={filters}
-            onChange={setFilters}
-            kinds={kinds}
-            versions={versions}
-          />
-        )}
-        <div className="snap-rows">
+      <main
+        className={
+          detail ? "snap-shell snap-main snap-detail" : "snap-shell snap-main"
+        }
+      >
+        <h1>
+          {detail ? detail.name[lang] : review ? t.review : gallery.title}
+        </h1>
+        {!detail &&
+          (review ? (
+            <button
+              className="snap-back snap-return"
+              onClick={() => setReview(false)}
+            >
+              <ArrowLeft size="1.15em" aria-hidden="true" />
+              <span>{t.back}</span>
+            </button>
+          ) : (
+            <GalleryToolbar
+              lang={lang}
+              section={section}
+              filters={filters}
+              onChange={setFilters}
+              versions={[...new Set(characters.map((c) => c.version))]}
+            />
+          ))}
+        <div className="snap-rows" ref={rows}>
           {visible.map(({ character, indices }, i) => (
             <CharacterRow
               key={character.id}
               character={character}
+              section={section}
+              detail={!!detail}
+              onNavigate={() => {
+                if (rows.current)
+                  rememberList(
+                    rows.current,
+                    { section, filters, selected: [...selected], review },
+                    character.id,
+                  );
+              }}
+              onShowAll={detail && review ? () => setReview(false) : undefined}
               indices={indices}
               lang={lang}
               selected={selected}
@@ -152,7 +219,7 @@ export function Gallery({
                   window.scrollTo({ top: 0 });
                 }}
                 aria-pressed={review}
-                title={review ? t.back : t.review}
+                title={review ? (detail ? t.showAll : t.back) : t.review}
               >
                 <Checkmark size={18} aria-hidden="true" />
                 {batch.content} {t.selected}

@@ -43,9 +43,7 @@ export const copy = {
     minus: "Zoom out",
     fitToView: "Fit to viewport",
     close: "Close",
-    type: "All types",
     version: "All versions",
-    images: "images",
     front: "Front view",
     side: "Side view",
     backView: "Back view",
@@ -63,6 +61,8 @@ export const copy = {
     done: "Downloads requested. Allow multiple downloads if prompted.",
     review: "Review selection",
     back: "Back to gallery",
+    showAll: "Show all images",
+    imageCount: (count: number) => count + (count === 1 ? " image" : " images"),
     versionName: "Version",
     more: "Open image",
   },
@@ -106,9 +106,7 @@ export const copy = {
     minus: "缩小",
     fitToView: "适应视口",
     close: "关闭",
-    type: "全部类型",
     version: "全部版本",
-    images: "张图片",
     front: "正面图",
     side: "侧面图",
     backView: "背面图",
@@ -126,6 +124,8 @@ export const copy = {
     done: "已请求下载。如有提示，请允许下载多个文件。",
     review: "查看已选",
     back: "返回图库",
+    showAll: "查看全部图片",
+    imageCount: (count: number) => count + " 张图片",
     versionName: "版本",
     more: "查看大图",
   },
@@ -146,6 +146,8 @@ export type Thumbnail = {
 export type Asset = {
   id: string;
   kind: Kind;
+  width?: number;
+  height?: number;
   url: string;
   filename: string;
   thumbnail?: Thumbnail;
@@ -172,10 +174,10 @@ export function matchesName(character: Character, query: string) {
     normalize(name).includes(normalize(query)),
   );
 }
-export const initialFilters = { query: "", kind: "", version: "" };
+export const initialFilters = { query: "", version: "" };
 export type Filters = typeof initialFilters;
 
-// The viewer uses the full character sequence, even when a row shows a subset.
+// Review shows a subset, but the viewer still uses the original indices.
 export function galleryRows(
   characters: Character[],
   filters: Filters,
@@ -188,12 +190,9 @@ export function galleryRows(
         (filters.version && character.version !== filters.version))
     )
       return [];
-    const indices = character.images.flatMap((image, index) => {
-      const visible = reviewSelection
-        ? reviewSelection.has(image.id)
-        : !filters.kind || image.kind === filters.kind;
-      return visible ? [index] : [];
-    });
+    const indices = character.images.flatMap((image, index) =>
+      !reviewSelection || reviewSelection.has(image.id) ? [index] : [],
+    );
     return indices.length ? [{ character, indices }] : [];
   });
 }

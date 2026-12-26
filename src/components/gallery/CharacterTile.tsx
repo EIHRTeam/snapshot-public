@@ -36,6 +36,9 @@ export function CharacterTile({
   thumbnailState?: CharacterTileThumbnailState;
 }) {
   const [broken, setBroken] = useState("");
+  const [loadedRatio, setLoadedRatio] = useState<number>();
+  const ratio =
+    image.width && image.height ? image.width / image.height : loadedRatio;
   const errorId = useId();
   const t = copy[lang];
   const description = name + " · " + t[image.kind];
@@ -59,9 +62,14 @@ export function CharacterTile({
     thumbnailState === "auto" ? detectedThumbnailState : thumbnailState;
 
   return (
-    <div className="snap-tile">
+    <div className="snap-tile" data-wide={ratio > 1}>
       <button
         className="snap-open"
+        style={
+          ratio
+            ? ({ "--image-ratio": ratio } as React.CSSProperties)
+            : undefined
+        }
         onClick={selectionMode ? onToggle : onOpen}
         aria-pressed={selectionMode ? checked : undefined}
         aria-label={(selectionMode ? t.select : t.more) + " · " + description}
@@ -86,6 +94,16 @@ export function CharacterTile({
           <img
             src={thumbnailUrl}
             alt=""
+            width={image.width}
+            height={image.height}
+            onLoad={
+              !ratio
+                ? ({ currentTarget }) =>
+                    setLoadedRatio(
+                      currentTarget.naturalWidth / currentTarget.naturalHeight,
+                    )
+                : undefined
+            }
             onError={() => setBroken(thumbnailUrl)}
             loading={priority ? "eager" : "lazy"}
             decoding="async"

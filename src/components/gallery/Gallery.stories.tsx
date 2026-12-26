@@ -1,4 +1,4 @@
-import { expect, spyOn, waitFor } from "storybook/test";
+import { expect, spyOn, waitFor, within } from "storybook/test";
 import preview from "../../../.storybook/preview";
 import { Gallery } from "./Gallery";
 import { characters } from "./sample";
@@ -23,6 +23,43 @@ const meta = preview.meta({
   argTypes: { characters: { control: false } },
 });
 export const Browse = meta.story({});
+export const VersionAndSearch = meta.story({
+  args: {
+    characters: [
+      ...characters,
+      {
+        ...characters[0],
+        name: { en: "Second item", zh: "第二项" },
+        id: "second",
+        version: "1.1",
+        images: characters[0].images.map((image) => ({
+          ...image,
+          id: "second-" + image.id,
+        })),
+      },
+    ],
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await expect(
+      canvas.queryByRole("combobox", { name: "All types" }),
+    ).toBeNull();
+    await userEvent.click(
+      canvas.getByRole("combobox", { name: "All versions" }),
+    );
+    await userEvent.click(await page.findByRole("option", { name: "1.0" }));
+    await expect(
+      canvas.queryByRole("link", { name: "Second item" }),
+    ).toBeNull();
+    await userEvent.type(canvas.getByRole("searchbox"), "管理员");
+    await expect(
+      canvas.getByRole("link", { name: characters[0].name.en }),
+    ).toHaveAttribute("href", "/characters/" + characters[0].id);
+    await expect(
+      canvas.getAllByRole("button", { name: /Open image/ }),
+    ).toHaveLength(5);
+  },
+});
 export const SelectionBar = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("checkbox", { name: /Front view/ }));

@@ -49,7 +49,9 @@ const meta = preview.meta({
   },
 });
 export const Default = meta.story({});
-export const Filtered = meta.story({ args: { indices: [1] } });
+export const Review = meta.story({
+  args: { indices: [3], selected: new Set([character.images[3].id]) },
+});
 export const Partial = meta.story({
   args: { selected: new Set([character.images[1].id]) },
 });

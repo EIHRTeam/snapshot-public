@@ -61,6 +61,7 @@ export function ImageViewer({
   const t = copy[lang];
   const label = character.name[lang] + " · " + t[current.kind];
   const busy = downloads.state === "progress";
+  const canDownload = !busy && status === "ready";
 
   function fitToView() {
     drag.current = null;
@@ -265,10 +266,12 @@ export function ImageViewer({
         </button>
         <button
           className="snap-download"
-          disabled={busy || status !== "ready"}
+          aria-disabled={!canDownload}
           title={t.download}
           aria-label={busy ? t.progress : t.download}
-          onClick={() => downloads.save([current])}
+          onClick={() => {
+            if (canDownload) downloads.save([current]);
+          }}
         >
           {busy ? (
             <InProgress className="snap-spin" size={20} />
